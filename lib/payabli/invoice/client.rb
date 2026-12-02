@@ -484,6 +484,13 @@ module Payabli
 
       # Sends an invoice from an entrypoint via email.
       #
+      # Requires a token with the `invoices_update` permission. A token
+      # without it gets `403 Forbidden` with an empty response body.
+      #
+      # An invoice can be sent up to 5 times in 24 hours, counted from the
+      # first send. Only sends that go out count toward the limit. Further
+      # sends return `429 Too Many Requests` until the 24-hour window ends.
+      #
       # @param request_options [Hash]
       # @param params [Hash]
       # @option request_options [String] :base_url

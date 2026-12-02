@@ -2,6 +2,8 @@
 
 module Payabli
   module Types
+    # One device in a device list. Dates are returned in the caller's time
+    # zone.
     class DeviceQueryRecord < Internal::Types::Model
       field :device_id, -> { String }, optional: false, nullable: true, api_name: "deviceId"
 

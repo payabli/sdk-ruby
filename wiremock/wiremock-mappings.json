@@ -3283,13 +3283,13 @@
             "equalTo": "20"
           },
           "sortBy": {
-            "equalTo": "desc(createdAt)"
+            "equalTo": "desc(createdDate)"
           }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"Summary\": {\n    \"pageidentifier\": null,\n    \"pageSize\": 20,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 2,\n    \"totalRecords\": 28\n  },\n  \"Records\": [\n    {\n      \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n      \"idCloud\": 142,\n      \"description\": \"Front Counter Terminal\",\n      \"serialNumber\": \"SN-90210-XR\",\n      \"friendlyName\": \"Front Counter\",\n      \"make\": \"\",\n      \"model\": \"DX8000\",\n      \"appVersion\": \"1.1.3\",\n      \"osVersion\": \"10\",\n      \"deviceType\": 1,\n      \"deviceStatus\": 1,\n      \"operationalStatus\": \"online\",\n      \"deviceOs\": null,\n      \"macAddress\": \"1A2B3C4D5E6F\",\n      \"lastHealthCheck\": \"2026-04-09T14:49:42Z\",\n      \"registrationCode\": \"REG-A1B2C3D4\",\n      \"activationAttempts\": 0,\n      \"activationCodeExpiry\": \"2026-04-09T14:49:42Z\",\n      \"createdAt\": \"2026-04-09T01:14:37Z\",\n      \"updatedAt\": \"2026-04-09T14:49:42Z\",\n      \"paypointId\": 3040,\n      \"paypointDba\": \"Gruzya Adventure Outfitters\",\n      \"paypointLegal\": \"Gruzya Adventure Outfitters, LLC\",\n      \"paypointEntry\": \"8cfec329267\",\n      \"paypointLogo\": \"https://payabli-public-objects.s3.amazonaws.com/pe3040.png\",\n      \"externalPaypointId\": \"GRUZYA-01\",\n      \"parentOrgId\": 100,\n      \"parentOrgName\": \"Mountain View Services\",\n      \"transactionCount\": 342,\n      \"volumeProcessed\": 28650.75\n    }\n  ]\n}",
+        "body": "{\n  \"Summary\": {\n    \"pageidentifier\": null,\n    \"pageSize\": 20,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 2,\n    \"totalRecords\": 28\n  },\n  \"Records\": [\n    {\n      \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n      \"idCloud\": 142,\n      \"description\": \"Front Counter Terminal\",\n      \"serialNumber\": \"SN-90210-XR\",\n      \"friendlyName\": \"Front Counter\",\n      \"make\": \"\",\n      \"model\": \"DX8000\",\n      \"appVersion\": \"1.1.3\",\n      \"osVersion\": \"10\",\n      \"deviceType\": 1,\n      \"deviceStatus\": 1,\n      \"operationalStatus\": \"online\",\n      \"deviceOs\": null,\n      \"macAddress\": \"1A2B3C4D5E6F\",\n      \"lastHealthCheck\": \"2026-04-09T14:49:42Z\",\n      \"registrationCode\": \"REG-A1B2C3D4\",\n      \"activationAttempts\": 0,\n      \"activationCodeExpiry\": \"2026-04-09T14:49:42Z\",\n      \"createdAt\": \"2026-04-09T01:14:37Z\",\n      \"updatedAt\": \"2026-04-09T14:49:42Z\",\n      \"paypointId\": 3040,\n      \"paypointDba\": \"Gruzya Adventure Outfitters\",\n      \"paypointLegal\": \"Gruzya Adventure Outfitters, LLC\",\n      \"paypointEntry\": \"8cfec329267\",\n      \"paypointLogo\": \"https://payabli-public-objects.s3.amazonaws.com/pe3040.png\",\n      \"externalPaypointId\": \"GRUZYA-01\",\n      \"parentOrgId\": 100,\n      \"parentOrgName\": \"Mountain View Services\",\n      \"parentOrgLogo\": null,\n      \"transactionCount\": 342,\n      \"volumeProcessed\": 28650.75\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3325,18 +3325,90 @@
             "equalTo": "20"
           },
           "sortBy": {
-            "equalTo": "desc(createdAt)"
+            "equalTo": "desc(createdDate)"
           }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"Summary\": {\n    \"pageidentifier\": null,\n    \"pageSize\": 20,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 2,\n    \"totalRecords\": 28\n  },\n  \"Records\": [\n    {\n      \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n      \"idCloud\": 142,\n      \"description\": \"Front Counter Terminal\",\n      \"serialNumber\": \"SN-90210-XR\",\n      \"friendlyName\": \"Front Counter\",\n      \"make\": \"\",\n      \"model\": \"DX8000\",\n      \"appVersion\": \"1.1.3\",\n      \"osVersion\": \"10\",\n      \"deviceType\": 1,\n      \"deviceStatus\": 1,\n      \"operationalStatus\": \"online\",\n      \"deviceOs\": null,\n      \"macAddress\": \"1A2B3C4D5E6F\",\n      \"lastHealthCheck\": \"2026-04-09T14:49:42Z\",\n      \"registrationCode\": \"REG-A1B2C3D4\",\n      \"activationAttempts\": 0,\n      \"activationCodeExpiry\": \"2026-04-09T14:49:42Z\",\n      \"createdAt\": \"2026-04-09T01:14:37Z\",\n      \"updatedAt\": \"2026-04-09T14:49:42Z\",\n      \"paypointId\": 3040,\n      \"paypointDba\": \"Gruzya Adventure Outfitters\",\n      \"paypointLegal\": \"Gruzya Adventure Outfitters, LLC\",\n      \"paypointEntry\": \"8cfec329267\",\n      \"paypointLogo\": \"https://payabli-public-objects.s3.amazonaws.com/pe3040.png\",\n      \"externalPaypointId\": \"GRUZYA-01\",\n      \"parentOrgId\": 100,\n      \"parentOrgName\": \"Mountain View Services\",\n      \"transactionCount\": 342,\n      \"volumeProcessed\": 28650.75\n    }\n  ]\n}",
+        "body": "{\n  \"Summary\": {\n    \"pageidentifier\": null,\n    \"pageSize\": 20,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 2,\n    \"totalRecords\": 28\n  },\n  \"Records\": [\n    {\n      \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n      \"idCloud\": 142,\n      \"description\": \"Front Counter Terminal\",\n      \"serialNumber\": \"SN-90210-XR\",\n      \"friendlyName\": \"Front Counter\",\n      \"make\": \"\",\n      \"model\": \"DX8000\",\n      \"appVersion\": \"1.1.3\",\n      \"osVersion\": \"10\",\n      \"deviceType\": 1,\n      \"deviceStatus\": 1,\n      \"operationalStatus\": \"online\",\n      \"deviceOs\": null,\n      \"macAddress\": \"1A2B3C4D5E6F\",\n      \"lastHealthCheck\": \"2026-04-09T14:49:42Z\",\n      \"registrationCode\": \"REG-A1B2C3D4\",\n      \"activationAttempts\": 0,\n      \"activationCodeExpiry\": \"2026-04-09T14:49:42Z\",\n      \"createdAt\": \"2026-04-09T01:14:37Z\",\n      \"updatedAt\": \"2026-04-09T14:49:42Z\",\n      \"paypointId\": 3040,\n      \"paypointDba\": \"Gruzya Adventure Outfitters\",\n      \"paypointLegal\": \"Gruzya Adventure Outfitters, LLC\",\n      \"paypointEntry\": \"8cfec329267\",\n      \"paypointLogo\": \"https://payabli-public-objects.s3.amazonaws.com/pe3040.png\",\n      \"externalPaypointId\": \"GRUZYA-01\",\n      \"parentOrgId\": 100,\n      \"parentOrgName\": \"Mountain View Services\",\n      \"parentOrgLogo\": null,\n      \"transactionCount\": 342,\n      \"volumeProcessed\": 28650.75\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "46d69f0f-17b3-4b16-9d59-3860a28ee994",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e42edde8-4bc5-4574-8934-d6c4b8c04f06",
+      "name": "Get list of device orders for a paypoint - ListDeviceOrders",
+      "request": {
+        "urlPathTemplate": "/Query/deviceOrders/{entry}",
+        "method": "GET",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          }
+        },
+        "queryParameters": {
+          "limitRecord": {
+            "equalTo": "5"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"Summary\": {\n    \"totalRecords\": 2,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 1,\n    \"pageSize\": 5,\n    \"pageidentifier\": null\n  },\n  \"Records\": [\n    {\n      \"id\": 36,\n      \"orderNumber\": \"DO-000036\",\n      \"status\": \"Placed\",\n      \"orderDate\": \"2026-10-16T15:28:48.972394+00:00\",\n      \"organizationId\": 900123,\n      \"organizationName\": \"Pilgrim Planner\",\n      \"paypointId\": 3040,\n      \"paypointName\": \"Sunshine Gutters\",\n      \"entryName\": \"8cfec329267\",\n      \"units\": 1,\n      \"deviceSummary\": \"1 × Ingenico DX6000\",\n      \"deviceSubtotal\": 416,\n      \"shippingTotal\": 18,\n      \"total\": 434,\n      \"currency\": \"USD\",\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"paidAt\": null,\n      \"invoiceNumber\": \"INV-2346\",\n      \"billTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"shipTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"createdBy\": \"900123\",\n      \"updatedBy\": \"900123\",\n      \"updatedAt\": \"2026-10-16T15:28:48.972394+00:00\"\n    },\n    {\n      \"id\": 35,\n      \"orderNumber\": \"DO-000035\",\n      \"status\": \"Placed\",\n      \"orderDate\": \"2026-10-16T15:28:47.475824+00:00\",\n      \"organizationId\": 900123,\n      \"organizationName\": \"Pilgrim Planner\",\n      \"paypointId\": 3040,\n      \"paypointName\": \"Sunshine Gutters\",\n      \"entryName\": \"8cfec329267\",\n      \"units\": 1,\n      \"deviceSummary\": \"1 × Ingenico DX6000\",\n      \"deviceSubtotal\": 416,\n      \"shippingTotal\": 18,\n      \"total\": 434,\n      \"currency\": \"USD\",\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"paidAt\": null,\n      \"invoiceNumber\": \"INV-2345\",\n      \"billTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"shipTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"createdBy\": \"900123\",\n      \"updatedBy\": \"900123\",\n      \"updatedAt\": \"2026-10-16T15:28:47.475824+00:00\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e42edde8-4bc5-4574-8934-d6c4b8c04f06",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "93e5a6eb-ad04-4026-bdd8-6deadcded641",
+      "name": "Get list of device orders for an org - ListDeviceOrdersOrg",
+      "request": {
+        "urlPathTemplate": "/Query/deviceOrders/org/{orgId}",
+        "method": "GET",
+        "pathParameters": {
+          "orgId": {
+            "equalTo": "900123"
+          }
+        },
+        "queryParameters": {
+          "limitRecord": {
+            "equalTo": "5"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"Summary\": {\n    \"totalRecords\": 2,\n    \"totalAmount\": 0,\n    \"totalNetAmount\": 0,\n    \"totalPages\": 1,\n    \"pageSize\": 5,\n    \"pageidentifier\": null\n  },\n  \"Records\": [\n    {\n      \"id\": 36,\n      \"orderNumber\": \"DO-000036\",\n      \"status\": \"Placed\",\n      \"orderDate\": \"2026-10-16T15:28:48.972394+00:00\",\n      \"organizationId\": 900123,\n      \"organizationName\": \"Pilgrim Planner\",\n      \"paypointId\": 3040,\n      \"paypointName\": \"Sunshine Gutters\",\n      \"entryName\": \"8cfec329267\",\n      \"units\": 1,\n      \"deviceSummary\": \"1 × Ingenico DX6000\",\n      \"deviceSubtotal\": 416,\n      \"shippingTotal\": 18,\n      \"total\": 434,\n      \"currency\": \"USD\",\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"paidAt\": null,\n      \"invoiceNumber\": \"INV-2346\",\n      \"billTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"shipTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"createdBy\": \"900123\",\n      \"updatedBy\": \"900123\",\n      \"updatedAt\": \"2026-10-16T15:28:48.972394+00:00\"\n    },\n    {\n      \"id\": 35,\n      \"orderNumber\": \"DO-000035\",\n      \"status\": \"Placed\",\n      \"orderDate\": \"2026-10-16T15:28:47.475824+00:00\",\n      \"organizationId\": 900123,\n      \"organizationName\": \"Pilgrim Planner\",\n      \"paypointId\": 3040,\n      \"paypointName\": \"Sunshine Gutters\",\n      \"entryName\": \"8cfec329267\",\n      \"units\": 1,\n      \"deviceSummary\": \"1 × Ingenico DX6000\",\n      \"deviceSubtotal\": 416,\n      \"shippingTotal\": 18,\n      \"total\": 434,\n      \"currency\": \"USD\",\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"paidAt\": null,\n      \"invoiceNumber\": \"INV-2345\",\n      \"billTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"shipTo\": \"123 Main St, Austin, TX 78701, US\",\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"createdBy\": \"900123\",\n      \"updatedBy\": \"900123\",\n      \"updatedAt\": \"2026-10-16T15:28:47.475824+00:00\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "93e5a6eb-ad04-4026-bdd8-6deadcded641",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -4801,6 +4873,108 @@
       }
     },
     {
+      "id": "d2549e19-3be0-401a-96aa-b229642a7c9b",
+      "name": "Deactivate or activate a device - DeactivateDevice",
+      "request": {
+        "urlPathTemplate": "/Device/status/{entry}/{deviceId}",
+        "method": "PATCH",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          },
+          "deviceId": {
+            "equalTo": "499585-389fj484-3jcj8hj3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": \"\",\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n    \"deviceStatus\": 0,\n    \"correlationId\": null,\n    \"message\": \"Device deactivated\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d2549e19-3be0-401a-96aa-b229642a7c9b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8ff2a806-c752-4f7b-b003-ba5330758117",
+      "name": "Unregister a device - UnregisterDevice",
+      "request": {
+        "urlPathTemplate": "/Device/unregister/{entry}/{deviceId}",
+        "method": "POST",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          },
+          "deviceId": {
+            "equalTo": "499585-389fj484-3jcj8hj3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": \"\",\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n    \"deviceStatus\": 4,\n    \"correlationId\": \"3b7e1f52-9c4d-4a8e-b2f6-0d5c8a1e7f94\",\n    \"message\": \"Unregistration requested\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8ff2a806-c752-4f7b-b003-ba5330758117",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "31c6a2bd-c637-4358-bc10-db43e0aa8d2b",
+      "name": "Force unregister a device - ForceUnregisterDevice",
+      "request": {
+        "urlPathTemplate": "/Device/unregister/force/{entry}/{deviceId}",
+        "method": "POST",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          },
+          "deviceId": {
+            "equalTo": "499585-389fj484-3jcj8hj3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": \"\",\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"deviceId\": \"499585-389fj484-3jcj8hj3\",\n    \"deviceStatus\": 5,\n    \"correlationId\": null,\n    \"message\": \"Device unregistered\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "31c6a2bd-c637-4358-bc10-db43e0aa8d2b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "18b69a4d-2e73-4044-a7a5-e3edd36799c3",
       "name": "Generate Tap to Pay activation code - Generate Tap to Pay activation code",
       "request": {
@@ -4815,6 +4989,210 @@
         }
       },
       "uuid": "18b69a4d-2e73-4044-a7a5-e3edd36799c3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "7729528d-3a3b-40df-bc69-da44d8d9c43e",
+      "name": "Check whether device ordering is enabled - DeviceOrderingEnabled",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/enabled/{entry}",
+        "method": "GET",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"enabled\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7729528d-3a3b-40df-bc69-da44d8d9c43e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e1bd3117-2550-48b7-8383-736adf434552",
+      "name": "Get device catalog - GetDeviceOrderCatalog",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/catalog",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"items\": [\n      {\n        \"id\": 67,\n        \"profileCode\": \"ingenico-ingenico-dx6000\",\n        \"name\": \"Ingenico DX6000\",\n        \"make\": \"Ingenico\",\n        \"model\": \"DX6000\",\n        \"description\": null,\n        \"images\": [],\n        \"specifications\": {\n          \"RAM\": \"32 GB\",\n          \"Wifi\": \"Yes\",\n          \"Printer\": \"Yes\",\n          \"Barcode Reader\": \"No\"\n        },\n        \"retailCost\": 416,\n        \"shippingRate\": 18,\n        \"shippingDays\": 3,\n        \"supportsBillToPaypoint\": false\n      }\n    ],\n    \"paymentOptions\": [\n      {\n        \"code\": \"PayNow\",\n        \"enabled\": true,\n        \"comingSoon\": false\n      },\n      {\n        \"code\": \"BillToPartner\",\n        \"enabled\": false,\n        \"comingSoon\": true\n      },\n      {\n        \"code\": \"BillToPaypoint\",\n        \"enabled\": false,\n        \"comingSoon\": true\n      }\n    ],\n    \"termsUrl\": \"https://payabli.com/terms-and-conditions/\",\n    \"carriers\": [\n      \"UPS\",\n      \"FedEx\",\n      \"USPS\",\n      \"DHL\"\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e1bd3117-2550-48b7-8383-736adf434552",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "61e408c5-209f-43a3-bb9a-0beda78e9c98",
+      "name": "List order recipients - ListDeviceOrderRecipients",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/recipients",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"organizations\": [\n      {\n        \"id\": 900123,\n        \"name\": \"Pilgrim Planner\",\n        \"entryName\": \"pilgrim-planner\",\n        \"parentId\": 2,\n        \"deviceOrderingEnabled\": true\n      }\n    ],\n    \"paypoints\": [\n      {\n        \"id\": 3040,\n        \"name\": \"Sunshine Gutters\",\n        \"entryName\": \"8cfec329267\",\n        \"organizationId\": 900123\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "61e408c5-209f-43a3-bb9a-0beda78e9c98",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "c874ec89-ef9d-43d4-9737-e58ff38634a1",
+      "name": "Place device order - PlacePayNowOrder",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"id\": 35,\n    \"orderNumber\": \"DO-000035\",\n    \"status\": \"Placed\",\n    \"createdAt\": \"2026-10-16T15:28:47.4758249Z\",\n    \"createdBy\": \"900123\",\n    \"updatedAt\": \"2026-10-16T15:28:47.4758249Z\",\n    \"updatedBy\": \"900123\",\n    \"organizationId\": 900123,\n    \"organizationName\": \"Pilgrim Planner\",\n    \"paypointId\": 3040,\n    \"paypointName\": \"Sunshine Gutters\",\n    \"entryName\": \"8cfec329267\",\n    \"deviceSubtotal\": 416,\n    \"shippingTotal\": 18,\n    \"total\": 434,\n    \"currency\": \"USD\",\n    \"billTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"shipTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"contactName\": \"Jordan Smith\",\n    \"contactEmail\": \"jordan.smith@example.com\",\n    \"contactPhone\": \"5555550100\",\n    \"payment\": {\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"invoiceId\": 3674,\n      \"invoiceNumber\": \"INV-2345\",\n      \"paidAt\": null,\n      \"method\": null,\n      \"lastFour\": null,\n      \"transactionId\": null\n    },\n    \"shipment\": {\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"canceledAt\": null,\n      \"cancelReason\": null,\n      \"trackingUrl\": null,\n      \"events\": []\n    },\n    \"lines\": [\n      {\n        \"id\": 35,\n        \"deviceProfileId\": 67,\n        \"profileCode\": \"ingenico-ingenico-dx6000\",\n        \"name\": \"Ingenico DX6000\",\n        \"make\": \"Ingenico\",\n        \"model\": \"DX6000\",\n        \"quantity\": 1,\n        \"unitPrice\": 416,\n        \"unitShipping\": 18,\n        \"shippingDays\": 3,\n        \"lineTotal\": 434,\n        \"serials\": []\n      }\n    ],\n    \"history\": [\n      {\n        \"at\": \"2026-10-16T15:28:47.761144+00:00\",\n        \"event\": \"DeviceOrderPlaced\",\n        \"fromStatus\": null,\n        \"toStatus\": \"Placed\",\n        \"actingUser\": \"900123\",\n        \"note\": null\n      }\n    ],\n    \"allowedNextStates\": [\n      \"Canceled\"\n    ],\n    \"termsAcceptedAt\": \"2026-10-16T15:28:47.4758249Z\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c874ec89-ef9d-43d4-9737-e58ff38634a1",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "37bc73c3-cd94-4933-a091-7197f571f727",
+      "name": "Get device order - GetDeviceOrder",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/{orderNumber}",
+        "method": "GET",
+        "pathParameters": {
+          "orderNumber": {
+            "equalTo": "DO-000035"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"id\": 35,\n    \"orderNumber\": \"DO-000035\",\n    \"status\": \"Placed\",\n    \"createdAt\": \"2026-10-16T15:28:47.475824+00:00\",\n    \"createdBy\": \"900123\",\n    \"updatedAt\": \"2026-10-16T15:28:47.475824+00:00\",\n    \"updatedBy\": \"900123\",\n    \"organizationId\": 900123,\n    \"organizationName\": \"Pilgrim Planner\",\n    \"paypointId\": 3040,\n    \"paypointName\": \"Sunshine Gutters\",\n    \"entryName\": \"8cfec329267\",\n    \"deviceSubtotal\": 416,\n    \"shippingTotal\": 18,\n    \"total\": 434,\n    \"currency\": \"USD\",\n    \"billTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"shipTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"contactName\": \"Jordan Smith\",\n    \"contactEmail\": \"jordan.smith@example.com\",\n    \"contactPhone\": \"5555550100\",\n    \"payment\": {\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"invoiceId\": 3674,\n      \"invoiceNumber\": \"INV-2345\",\n      \"paidAt\": null,\n      \"method\": null,\n      \"lastFour\": null,\n      \"transactionId\": null\n    },\n    \"shipment\": {\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"canceledAt\": null,\n      \"cancelReason\": null,\n      \"trackingUrl\": null,\n      \"events\": []\n    },\n    \"lines\": [\n      {\n        \"id\": 35,\n        \"deviceProfileId\": 67,\n        \"profileCode\": \"ingenico-ingenico-dx6000\",\n        \"name\": \"Ingenico DX6000\",\n        \"make\": \"Ingenico\",\n        \"model\": \"DX6000\",\n        \"quantity\": 1,\n        \"unitPrice\": 416,\n        \"unitShipping\": 18,\n        \"shippingDays\": 3,\n        \"lineTotal\": 434,\n        \"serials\": []\n      }\n    ],\n    \"history\": [\n      {\n        \"at\": \"2026-10-16T15:28:47.761144+00:00\",\n        \"event\": \"DeviceOrderPlaced\",\n        \"fromStatus\": null,\n        \"toStatus\": \"Placed\",\n        \"actingUser\": \"900123\",\n        \"note\": null\n      }\n    ],\n    \"allowedNextStates\": [\n      \"Canceled\"\n    ],\n    \"termsAcceptedAt\": \"2026-10-16T15:28:47.475824+00:00\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "37bc73c3-cd94-4933-a091-7197f571f727",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a5ae9d6a-6886-4e51-a92e-152ad66966e9",
+      "name": "Pay device order - PayDeviceOrder",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/{orderNumber}/pay",
+        "method": "POST",
+        "pathParameters": {
+          "orderNumber": {
+            "equalTo": "DO-000035"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"id\": 35,\n    \"orderNumber\": \"DO-000035\",\n    \"status\": \"Paid\",\n    \"createdAt\": \"2026-10-16T15:28:47.475824+00:00\",\n    \"createdBy\": \"900123\",\n    \"updatedAt\": \"2026-10-16T15:30:12.347011+00:00\",\n    \"updatedBy\": \"system\",\n    \"organizationId\": 900123,\n    \"organizationName\": \"Pilgrim Planner\",\n    \"paypointId\": 3040,\n    \"paypointName\": \"Sunshine Gutters\",\n    \"entryName\": \"8cfec329267\",\n    \"deviceSubtotal\": 416,\n    \"shippingTotal\": 18,\n    \"total\": 434,\n    \"currency\": \"USD\",\n    \"billTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"shipTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"contactName\": \"Jordan Smith\",\n    \"contactEmail\": \"jordan.smith@example.com\",\n    \"contactPhone\": \"5555550100\",\n    \"payment\": {\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Paid\",\n      \"invoiceId\": 3674,\n      \"invoiceNumber\": \"INV-2345\",\n      \"paidAt\": \"2026-10-16T15:30:12.347011+00:00\",\n      \"method\": \"card\",\n      \"lastFour\": \"1111\",\n      \"transactionId\": \"3040-477b678cf236404fb37ac868503dddf2\"\n    },\n    \"shipment\": {\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"canceledAt\": null,\n      \"cancelReason\": null,\n      \"trackingUrl\": null,\n      \"events\": []\n    },\n    \"lines\": [\n      {\n        \"id\": 35,\n        \"deviceProfileId\": 67,\n        \"profileCode\": \"ingenico-ingenico-dx6000\",\n        \"name\": \"Ingenico DX6000\",\n        \"make\": \"Ingenico\",\n        \"model\": \"DX6000\",\n        \"quantity\": 1,\n        \"unitPrice\": 416,\n        \"unitShipping\": 18,\n        \"shippingDays\": 3,\n        \"lineTotal\": 434,\n        \"serials\": []\n      }\n    ],\n    \"history\": [\n      {\n        \"at\": \"2026-10-16T15:28:47.761144+00:00\",\n        \"event\": \"DeviceOrderPlaced\",\n        \"fromStatus\": null,\n        \"toStatus\": \"Placed\",\n        \"actingUser\": \"900123\",\n        \"note\": null\n      },\n      {\n        \"at\": \"2026-10-16T15:30:12.412870+00:00\",\n        \"event\": \"DeviceOrderPaid\",\n        \"fromStatus\": \"Placed\",\n        \"toStatus\": \"Paid\",\n        \"actingUser\": \"system\",\n        \"note\": \"via hook\"\n      }\n    ],\n    \"allowedNextStates\": [],\n    \"termsAcceptedAt\": \"2026-10-16T15:28:47.475824+00:00\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a5ae9d6a-6886-4e51-a92e-152ad66966e9",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "991944af-00ba-48b8-a4b6-b2c7445bf0ed",
+      "name": "Cancel device order - CancelDeviceOrder",
+      "request": {
+        "urlPathTemplate": "/DeviceOrder/{orderNumber}/cancel",
+        "method": "POST",
+        "pathParameters": {
+          "orderNumber": {
+            "equalTo": "DO-000036"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"responseCode\": 1,\n  \"pageIdentifier\": null,\n  \"roomId\": 0,\n  \"isSuccess\": true,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"id\": 36,\n    \"orderNumber\": \"DO-000036\",\n    \"status\": \"Canceled\",\n    \"createdAt\": \"2026-10-16T15:28:48.972394+00:00\",\n    \"createdBy\": \"900123\",\n    \"updatedAt\": \"2026-10-16T15:31:21.8218313Z\",\n    \"updatedBy\": \"900123\",\n    \"organizationId\": 900123,\n    \"organizationName\": \"Pilgrim Planner\",\n    \"paypointId\": 3040,\n    \"paypointName\": \"Sunshine Gutters\",\n    \"entryName\": \"8cfec329267\",\n    \"deviceSubtotal\": 416,\n    \"shippingTotal\": 18,\n    \"total\": 434,\n    \"currency\": \"USD\",\n    \"billTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"shipTo\": {\n      \"name\": null,\n      \"company\": null,\n      \"line1\": \"123 Main St\",\n      \"line2\": null,\n      \"city\": \"Austin\",\n      \"state\": \"TX\",\n      \"zip\": \"78701\",\n      \"country\": \"US\"\n    },\n    \"contactName\": \"Jordan Smith\",\n    \"contactEmail\": \"jordan.smith@example.com\",\n    \"contactPhone\": \"5555550100\",\n    \"payment\": {\n      \"paymentOption\": \"PayNow\",\n      \"paymentStatus\": \"Pending\",\n      \"invoiceId\": 3675,\n      \"invoiceNumber\": \"INV-2346\",\n      \"paidAt\": null,\n      \"method\": null,\n      \"lastFour\": null,\n      \"transactionId\": null\n    },\n    \"shipment\": {\n      \"trackingCarrier\": null,\n      \"trackingNumber\": null,\n      \"expectedShipAt\": null,\n      \"dispatchedAt\": null,\n      \"deliveredAt\": null,\n      \"canceledAt\": \"2026-10-16T15:31:21.8218313Z\",\n      \"cancelReason\": \"Ordered the wrong device\",\n      \"trackingUrl\": null,\n      \"events\": []\n    },\n    \"lines\": [\n      {\n        \"id\": 36,\n        \"deviceProfileId\": 67,\n        \"profileCode\": \"ingenico-ingenico-dx6000\",\n        \"name\": \"Ingenico DX6000\",\n        \"make\": \"Ingenico\",\n        \"model\": \"DX6000\",\n        \"quantity\": 1,\n        \"unitPrice\": 416,\n        \"unitShipping\": 18,\n        \"shippingDays\": 3,\n        \"lineTotal\": 434,\n        \"serials\": []\n      }\n    ],\n    \"history\": [\n      {\n        \"at\": \"2026-10-16T15:28:49.071752+00:00\",\n        \"event\": \"DeviceOrderPlaced\",\n        \"fromStatus\": null,\n        \"toStatus\": \"Placed\",\n        \"actingUser\": \"900123\",\n        \"note\": null\n      },\n      {\n        \"at\": \"2026-10-16T15:31:21.847394+00:00\",\n        \"event\": \"DeviceOrderCanceled\",\n        \"fromStatus\": \"Placed\",\n        \"toStatus\": \"Canceled\",\n        \"actingUser\": \"900123\",\n        \"note\": \"Ordered the wrong device\"\n      }\n    ],\n    \"allowedNextStates\": [],\n    \"termsAcceptedAt\": \"2026-10-16T15:28:48.972394+00:00\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "991944af-00ba-48b8-a4b6-b2c7445bf0ed",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -11210,6 +11588,6 @@
     }
   ],
   "meta": {
-    "total": 330
+    "total": 342
   }
 }

@@ -361,7 +361,7 @@ class QueryWireTest < WireMockTestCase
       entry: "8cfec329267",
       from_record: 0,
       limit_record: 20,
-      sort_by: "desc(createdAt)",
+      sort_by: "desc(createdDate)",
       request_options: {
         additional_headers: {
           "X-Test-Id" => "query.list_devices.0"
@@ -395,7 +395,7 @@ class QueryWireTest < WireMockTestCase
       org_id: 900123,
       from_record: 0,
       limit_record: 20,
-      sort_by: "desc(createdAt)",
+      sort_by: "desc(createdDate)",
       request_options: {
         additional_headers: {
           "X-Test-Id" => "query.list_devices_org.0"
@@ -415,6 +415,70 @@ class QueryWireTest < WireMockTestCase
       test_id: test_id,
       method: "GET",
       url_path: "/Query/devices/org/900123",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
+
+  def test_query_list_device_orders_with_wiremock
+    test_id = "query.list_device_orders.0"
+
+    @client.query.list_device_orders(
+      entry: "8cfec329267",
+      limit_record: 5,
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "query.list_device_orders.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/Query/deviceOrders/8cfec329267",
+      query_params: nil,
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/Query/deviceOrders/8cfec329267",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
+
+  def test_query_list_device_orders_org_with_wiremock
+    test_id = "query.list_device_orders_org.0"
+
+    @client.query.list_device_orders_org(
+      org_id: 900123,
+      limit_record: 5,
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "query.list_device_orders_org.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/Query/deviceOrders/org/900123",
+      query_params: nil,
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/Query/deviceOrders/org/900123",
       matchers: [
         { name: "Authorization", kind: "present" },
         { name: "requestToken", kind: "absent" }

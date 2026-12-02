@@ -593,7 +593,8 @@ module Payabli
       end
 
       # Returns a list of cloud and AXIUM devices for a single paypoint. Use filters to limit results. Include the
-      # `exportFormat` query parameter to return the results as a file instead of a JSON response.
+      # `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint
+      # requires the `pos_read` permission.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -614,7 +615,7 @@ module Payabli
       #     entry: "8cfec329267",
       #     from_record: 0,
       #     limit_record: 20,
-      #     sort_by: "desc(createdAt)"
+      #     sort_by: "desc(createdDate)"
       #   )
       #
       # @return [Payabli::Types::QueryDeviceResponse]
@@ -651,7 +652,8 @@ module Payabli
       end
 
       # Returns a list of cloud and AXIUM devices for a single organization. Use filters to limit results. Include the
-      # `exportFormat` query parameter to return the results as a file instead of a JSON response.
+      # `exportFormat` query parameter to return the results as a file instead of a JSON response. This endpoint
+      # requires the `pos_read` permission.
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -672,7 +674,7 @@ module Payabli
       #     org_id: 900123,
       #     from_record: 0,
       #     limit_record: 20,
-      #     sort_by: "desc(createdAt)"
+      #     sort_by: "desc(createdDate)"
       #   )
       #
       # @return [Payabli::Types::QueryDeviceResponse]
@@ -702,6 +704,122 @@ module Payabli
         code = response.code.to_i
         if code.between?(200, 299)
           Payabli::Types::QueryDeviceResponse.load(response.body)
+        else
+          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Returns a list of device orders for a single paypoint. Use filters to limit results. Include the `exportFormat`
+      # query parameter to return the results as a file instead of a JSON response.
+      #
+      # This endpoint requires the `deviceorder_read` permission.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [Payabli::Types::Entry] :entry
+      # @option params [Payabli::Types::ExportFormat, nil] :export_format
+      # @option params [Integer, nil] :from_record
+      # @option params [Integer, nil] :limit_record
+      # @option params [Hash[String, String, nil], nil] :parameters
+      # @option params [String, nil] :sort_by
+      #
+      # @example
+      #   client.query.list_device_orders(
+      #     entry: "8cfec329267",
+      #     limit_record: 5
+      #   )
+      #
+      # @return [Payabli::Types::QueryDeviceOrderResponse]
+      def list_device_orders(request_options: {}, **params)
+        params = Payabli::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params["exportFormat"] = params[:export_format] if params.key?(:export_format)
+        query_params["fromRecord"] = params[:from_record] if params.key?(:from_record)
+        query_params["limitRecord"] = params[:limit_record] if params.key?(:limit_record)
+        query_params["parameters"] = params[:parameters] if params.key?(:parameters)
+        query_params["sortBy"] = params[:sort_by] if params.key?(:sort_by)
+
+        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }, { "APIKeyAuth" => [] }])
+        request = Payabli::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "GET",
+          path: "Query/deviceOrders/#{URI.encode_uri_component(params[:entry].to_s)}",
+          headers: headers,
+          query: query_params,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Payabli::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          Payabli::Types::QueryDeviceOrderResponse.load(response.body)
+        else
+          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
+        end
+      end
+
+      # Returns a list of device orders for a single organization. Use filters to limit results. Include the
+      # `exportFormat` query parameter to return the results as a file instead of a JSON response.
+      #
+      # This endpoint requires the `deviceorder_read` permission.
+      #
+      # @param request_options [Hash]
+      # @param params [Hash]
+      # @option request_options [String] :base_url
+      # @option request_options [Hash{String => Object}] :additional_headers
+      # @option request_options [Hash{String => Object}] :additional_query_parameters
+      # @option request_options [Hash{String => Object}] :additional_body_parameters
+      # @option request_options [Integer] :timeout_in_seconds
+      # @option params [Integer] :org_id
+      # @option params [Payabli::Types::ExportFormat, nil] :export_format
+      # @option params [Integer, nil] :from_record
+      # @option params [Integer, nil] :limit_record
+      # @option params [Hash[String, String, nil], nil] :parameters
+      # @option params [String, nil] :sort_by
+      #
+      # @example
+      #   client.query.list_device_orders_org(
+      #     org_id: 900123,
+      #     limit_record: 5
+      #   )
+      #
+      # @return [Payabli::Types::QueryDeviceOrderResponse]
+      def list_device_orders_org(request_options: {}, **params)
+        params = Payabli::Internal::Types::Utils.normalize_keys(params)
+        query_params = {}
+        query_params["exportFormat"] = params[:export_format] if params.key?(:export_format)
+        query_params["fromRecord"] = params[:from_record] if params.key?(:from_record)
+        query_params["limitRecord"] = params[:limit_record] if params.key?(:limit_record)
+        query_params["parameters"] = params[:parameters] if params.key?(:parameters)
+        query_params["sortBy"] = params[:sort_by] if params.key?(:sort_by)
+
+        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }, { "APIKeyAuth" => [] }])
+        request = Payabli::Internal::JSON::Request.new(
+          base_url: request_options[:base_url],
+          method: "GET",
+          path: "Query/deviceOrders/org/#{URI.encode_uri_component(params[:org_id].to_s)}",
+          headers: headers,
+          query: query_params,
+          request_options: request_options
+        )
+        begin
+          response = @client.send(request)
+        rescue Net::HTTPRequestTimeout
+          raise Payabli::Errors::TimeoutError
+        end
+        code = response.code.to_i
+        if code.between?(200, 299)
+          Payabli::Types::QueryDeviceOrderResponse.load(response.body)
         else
           error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)

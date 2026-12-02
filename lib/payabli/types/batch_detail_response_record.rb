@@ -51,7 +51,7 @@ module Payabli
 
       field :batch_status, -> { Integer }, optional: false, nullable: false, api_name: "BatchStatus"
 
-      field :deposit_date, -> { String }, optional: false, nullable: false, api_name: "DepositDate"
+      field :deposit_date, -> { String }, optional: false, nullable: true, api_name: "DepositDate"
 
       field :expected_deposit_date, -> { String }, optional: false, nullable: false, api_name: "ExpectedDepositDate"
 

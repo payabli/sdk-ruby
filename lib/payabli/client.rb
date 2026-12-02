@@ -32,7 +32,7 @@ module Payabli
       @raw_client = Payabli::Internal::Http::RawClient.new(
         base_url: base_url || Payabli::Environment::SANDBOX,
         headers: {
-          "User-Agent" => "payabli/3.0.22",
+          "User-Agent" => "payabli/3.0.23",
           "X-Fern-Language" => "Ruby"
         },
         auth_provider: Payabli::Internal::RoutingAuthProvider.new(
@@ -131,6 +131,11 @@ module Payabli
     # @return [Payabli::Taptopay::Client]
     def taptopay
       @taptopay ||= Payabli::Taptopay::Client.new(client: @raw_client)
+    end
+
+    # @return [Payabli::DeviceOrder::Client]
+    def device_order
+      @device_order ||= Payabli::DeviceOrder::Client.new(client: @raw_client)
     end
 
     # @return [Payabli::Cloud::Client]
