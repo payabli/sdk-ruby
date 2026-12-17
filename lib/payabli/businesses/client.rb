@@ -92,6 +92,14 @@ module Payabli
       #     merchant_cat_code: "5814",
       #     phone: ["3055551212"],
       #     emails: ["ops@example.com"],
+      #     legal_address: {
+      #       address_line_1: "200 Sesame Blvd",
+      #       address_line_2: "Suite 150",
+      #       city_locality: "New York",
+      #       state_province: "NY",
+      #       postal_code: "10001",
+      #       country: "US"
+      #     },
       #     payment_methods: [{
       #       type: "bank_account",
       #       name: "Operating account",
@@ -230,7 +238,9 @@ module Payabli
         end
       end
 
-      # Applies a partial update to a business. Send only the fields you want to change.
+      # Applies a partial update to a business. Send only the fields you want
+      # to change. To change the business's legal address, send
+      # `legalAddress` with the parts you want to change.
       #
       # @param request_options [Hash]
       # @param params [Payabli::Businesses::Types::UpdateBusinessRequest]
@@ -316,7 +326,14 @@ module Payabli
         end
       end
 
-      # Lists the addresses on a business. Each address is identified by its `businessAddressReference`.
+      # Returns the business's legal address and the addresses that belong to
+      # each of its locations (paypoints). Only locations that have their own
+      # addresses are listed, oldest first. The response isn't paged.
+      #
+      # To change the legal address, use
+      # [Update a business](/developers/api-reference/businesses/update-a-business)
+      # with `legalAddress`. To manage one location's addresses, use
+      # [Replace a paypoint's addresses](/developers/api-reference/paypoints/replace-paypoint-addresses).
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -349,195 +366,6 @@ module Payabli
         code = response.code.to_i
         if code.between?(200, 299)
           Payabli::Types::BusinessAddressListEnvelope.load(response.body)
-        else
-          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
-      # Adds an address to a business. Returns the new address and its `businessAddressReference`.
-      #
-      # @param request_options [Hash]
-      # @param params [Payabli::Businesses::Types::CreateBusinessAddressRequest]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :business_reference
-      #
-      # @example
-      #   client.businesses.create_business_address(
-      #     business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      #     type: "mailing",
-      #     location: "warehouse",
-      #     address_line_1: "202 Warehouse Ln",
-      #     city_locality: "Austin",
-      #     state_province: "TX",
-      #     postal_code: "73302",
-      #     country: "US"
-      #   )
-      #
-      # @return [Payabli::Types::BusinessAddressEnvelope]
-      def create_business_address(request_options: {}, **params)
-        params = Payabli::Internal::Types::Utils.normalize_keys(params)
-        request_data = Payabli::Businesses::Types::CreateBusinessAddressRequest.new(params).to_h
-        non_body_param_names = %w[businessReference]
-        body = request_data.except(*non_body_param_names)
-
-        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }])
-        request = Payabli::Internal::JSON::Request.new(
-          base_url: request_options[:base_url],
-          method: "POST",
-          path: "v2/businesses/#{URI.encode_uri_component(params[:business_reference].to_s)}/addresses",
-          headers: headers,
-          body: body,
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Payabli::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          Payabli::Types::BusinessAddressEnvelope.load(response.body)
-        else
-          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
-      # Retrieves a single business address by its `businessAddressReference`.
-      #
-      # @param request_options [Hash]
-      # @param params [Hash]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :business_reference
-      # @option params [String] :business_address_reference
-      #
-      # @example
-      #   client.businesses.get_business_address(
-      #     business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      #     business_address_reference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36"
-      #   )
-      #
-      # @return [Payabli::Types::BusinessAddressEnvelope]
-      def get_business_address(request_options: {}, **params)
-        params = Payabli::Internal::Types::Utils.normalize_keys(params)
-        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }])
-        request = Payabli::Internal::JSON::Request.new(
-          base_url: request_options[:base_url],
-          method: "GET",
-          path: "v2/businesses/#{URI.encode_uri_component(params[:business_reference].to_s)}/addresses/#{URI.encode_uri_component(params[:business_address_reference].to_s)}",
-          headers: headers,
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Payabli::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          Payabli::Types::BusinessAddressEnvelope.load(response.body)
-        else
-          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
-      # Removes an address from a business.
-      #
-      # @param request_options [Hash]
-      # @param params [Hash]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :business_reference
-      # @option params [String] :business_address_reference
-      #
-      # @example
-      #   client.businesses.delete_business_address(
-      #     business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      #     business_address_reference: "019fed1a-67d6-768a-b4cc-29d4299e21d9"
-      #   )
-      #
-      # @return [Payabli::Types::BusinessAddressDeletedEnvelope]
-      def delete_business_address(request_options: {}, **params)
-        params = Payabli::Internal::Types::Utils.normalize_keys(params)
-        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }])
-        request = Payabli::Internal::JSON::Request.new(
-          base_url: request_options[:base_url],
-          method: "DELETE",
-          path: "v2/businesses/#{URI.encode_uri_component(params[:business_reference].to_s)}/addresses/#{URI.encode_uri_component(params[:business_address_reference].to_s)}",
-          headers: headers,
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Payabli::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          Payabli::Types::BusinessAddressDeletedEnvelope.load(response.body)
-        else
-          error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
-          raise error_class.new(response.body, code: code)
-        end
-      end
-
-      # Applies a partial update to a business address. Send only the fields you want to change; omitted fields are
-      # kept.
-      #
-      # @param request_options [Hash]
-      # @param params [Payabli::Businesses::Types::UpdateBusinessAddressRequest]
-      # @option request_options [String] :base_url
-      # @option request_options [Hash{String => Object}] :additional_headers
-      # @option request_options [Hash{String => Object}] :additional_query_parameters
-      # @option request_options [Hash{String => Object}] :additional_body_parameters
-      # @option request_options [Integer] :timeout_in_seconds
-      # @option params [String] :business_reference
-      # @option params [String] :business_address_reference
-      #
-      # @example
-      #   client.businesses.update_business_address(
-      #     business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      #     business_address_reference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      #     type: "billing"
-      #   )
-      #
-      # @return [Payabli::Types::BusinessAddressEnvelope]
-      def update_business_address(request_options: {}, **params)
-        params = Payabli::Internal::Types::Utils.normalize_keys(params)
-        request_data = Payabli::Businesses::Types::UpdateBusinessAddressRequest.new(params).to_h
-        non_body_param_names = %w[businessReference businessAddressReference]
-        body = request_data.except(*non_body_param_names)
-
-        headers = @client.auth_headers_for_endpoint(security: [{ "BearerAuth" => [] }])
-        request = Payabli::Internal::JSON::Request.new(
-          base_url: request_options[:base_url],
-          method: "PATCH",
-          path: "v2/businesses/#{URI.encode_uri_component(params[:business_reference].to_s)}/addresses/#{URI.encode_uri_component(params[:business_address_reference].to_s)}",
-          headers: headers,
-          body: body,
-          request_options: request_options
-        )
-        begin
-          response = @client.send(request)
-        rescue Net::HTTPRequestTimeout
-          raise Payabli::Errors::TimeoutError
-        end
-        code = response.code.to_i
-        if code.between?(200, 299)
-          Payabli::Types::BusinessAddressEnvelope.load(response.body)
         else
           error_class = Payabli::Errors::ResponseError.subclass_for_code(code)
           raise error_class.new(response.body, code: code)

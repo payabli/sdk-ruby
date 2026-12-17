@@ -57,6 +57,14 @@ class BusinessesWireTest < WireMockTestCase
       merchant_cat_code: "5814",
       phone: ["3055551212"],
       emails: ["ops@example.com"],
+      legal_address: {
+        address_line_1: "200 Sesame Blvd",
+        address_line_2: "Suite 150",
+        city_locality: "New York",
+        state_province: "NY",
+        postal_code: "10001",
+        country: "US"
+      },
       payment_methods: [{
         type: "bank_account",
         name: "Operating account",
@@ -256,141 +264,6 @@ class BusinessesWireTest < WireMockTestCase
       test_id: test_id,
       method: "GET",
       url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses",
-      matchers: [
-        { name: "Authorization", kind: "present" },
-        { name: "requestToken", kind: "absent" }
-      ]
-    )
-  end
-
-  def test_businesses_create_business_address_with_wiremock
-    test_id = "businesses.create_business_address.0"
-
-    @client.businesses.create_business_address(
-      business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      type: "mailing",
-      location: "warehouse",
-      address_line_1: "202 Warehouse Ln",
-      city_locality: "Austin",
-      state_province: "TX",
-      postal_code: "73302",
-      country: "US",
-      request_options: {
-        additional_headers: {
-          "X-Test-Id" => "businesses.create_business_address.0"
-        }
-      }
-    )
-
-    verify_request_count(
-      test_id: test_id,
-      method: "POST",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses",
-      query_params: nil,
-      expected: 1
-    )
-
-    verify_auth_headers(
-      test_id: test_id,
-      method: "POST",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses",
-      matchers: [
-        { name: "Authorization", kind: "present" },
-        { name: "requestToken", kind: "absent" }
-      ]
-    )
-  end
-
-  def test_businesses_get_business_address_with_wiremock
-    test_id = "businesses.get_business_address.0"
-
-    @client.businesses.get_business_address(
-      business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      business_address_reference: "019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-      request_options: {
-        additional_headers: {
-          "X-Test-Id" => "businesses.get_business_address.0"
-        }
-      }
-    )
-
-    verify_request_count(
-      test_id: test_id,
-      method: "GET",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-      query_params: nil,
-      expected: 1
-    )
-
-    verify_auth_headers(
-      test_id: test_id,
-      method: "GET",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36",
-      matchers: [
-        { name: "Authorization", kind: "present" },
-        { name: "requestToken", kind: "absent" }
-      ]
-    )
-  end
-
-  def test_businesses_delete_business_address_with_wiremock
-    test_id = "businesses.delete_business_address.0"
-
-    @client.businesses.delete_business_address(
-      business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      business_address_reference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      request_options: {
-        additional_headers: {
-          "X-Test-Id" => "businesses.delete_business_address.0"
-        }
-      }
-    )
-
-    verify_request_count(
-      test_id: test_id,
-      method: "DELETE",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      query_params: nil,
-      expected: 1
-    )
-
-    verify_auth_headers(
-      test_id: test_id,
-      method: "DELETE",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      matchers: [
-        { name: "Authorization", kind: "present" },
-        { name: "requestToken", kind: "absent" }
-      ]
-    )
-  end
-
-  def test_businesses_update_business_address_with_wiremock
-    test_id = "businesses.update_business_address.0"
-
-    @client.businesses.update_business_address(
-      business_reference: "019fed1a-3d6e-75d3-a81e-cba3874b0a55",
-      business_address_reference: "019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      type: "billing",
-      request_options: {
-        additional_headers: {
-          "X-Test-Id" => "businesses.update_business_address.0"
-        }
-      }
-    )
-
-    verify_request_count(
-      test_id: test_id,
-      method: "PATCH",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
-      query_params: nil,
-      expected: 1
-    )
-
-    verify_auth_headers(
-      test_id: test_id,
-      method: "PATCH",
-      url_path: "/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9",
       matchers: [
         { name: "Authorization", kind: "present" },
         { name: "requestToken", kind: "absent" }

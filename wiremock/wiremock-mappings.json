@@ -1195,6 +1195,37 @@
       }
     },
     {
+      "id": "fc63e9a0-539e-48d2-951b-07164e1fbc8a",
+      "name": "Initialize an embedded component session - Pay",
+      "request": {
+        "urlPathTemplate": "/v2/{entry}/Session/init",
+        "method": "POST",
+        "pathParameters": {
+          "entry": {
+            "equalTo": "8cfec329267"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"data\": {}\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fc63e9a0-539e-48d2-951b-07164e1fbc8a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "f28fe162-d920-47d2-acc2-71d90da4a5fd",
       "name": "Get a subscription - GetSubscription",
       "request": {
@@ -1987,6 +2018,50 @@
         }
       },
       "uuid": "65519fbf-e0ee-48bd-9da0-7952adeb9612",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5ca99bae-8363-4a2e-91ea-27ecbdcebe01",
+      "name": "Generate vendor link for multiple bills - GeneratePaymentLinkFromBills",
+      "request": {
+        "urlPathTemplate": "/PaymentLink/bill/multiple",
+        "method": "POST",
+        "queryParameters": {
+          "entryPoint": {
+            "equalTo": "8cfec329267"
+          },
+          "billIds": {
+            "hasExactly": [
+              {
+                "equalTo": "54323"
+              },
+              {
+                "equalTo": "54324"
+              }
+            ]
+          },
+          "mail2": {
+            "equalTo": "jo@example.com"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"isSuccess\": true,\n  \"responseData\": \"multi-XXXXXXX-90b1-4598-b6c7-44cdcbf495d7-1234\",\n  \"responseText\": \"Success\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5ca99bae-8363-4a2e-91ea-27ecbdcebe01",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -5575,7 +5650,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Business retrieved successfully\",\n  \"traceId\": \"0HNNKQIN7BJO3:00000008\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessUuid\": \"019fed1a-3d6e-75d3-a81e-cba3874b0a55\",\n    \"taxReference\": \"****8993\",\n    \"businessStatus\": \"Draft\",\n    \"parentReference\": \"8cfec329267\",\n    \"externalId\": \"rg-001\",\n    \"legalName\": \"Rose Gardens LLC\",\n    \"legalStructure\": \"LimitedLiabilityCompany\",\n    \"incorporationState\": \"GA\",\n    \"taxIdCountry\": \"US\",\n    \"website\": \"https://example.com\",\n    \"merchantCatCode\": \"5814\",\n    \"phone\": [\n      \"3055551212\"\n    ],\n    \"emails\": [\n      \"ops@example.com\"\n    ],\n    \"addressDetails\": [],\n    \"paymentMethods\": [\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Operating account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"****6789\",\n        \"routingNumber\": \"****0021\",\n        \"usage\": [\n          \"deposits\",\n          \"billing\"\n        ],\n        \"isDefault\": true\n      },\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Payout account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"****4321\",\n        \"routingNumber\": \"****0021\",\n        \"usage\": [\n          \"payOutFunding\"\n        ],\n        \"isDefault\": false\n      }\n    ],\n    \"certificationDetails\": [],\n    \"isTaxExempt\": false,\n    \"taxExemptClassification\": null,\n    \"license\": \"LIC-48213\",\n    \"licenseState\": \"GA\",\n    \"createdAt\": \"2026-08-10T19:15:47.694655\",\n    \"lastUpdated\": \"2026-08-10T19:15:47.694655\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"message\": \"Business retrieved successfully\",\n  \"traceId\": \"0HNNKQIN7BJO3:00000008\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessUuid\": \"019fed1a-3d6e-75d3-a81e-cba3874b0a55\",\n    \"taxReference\": \"****8993\",\n    \"businessStatus\": \"Draft\",\n    \"parentReference\": \"8cfec329267\",\n    \"externalId\": \"rg-001\",\n    \"legalName\": \"Rose Gardens LLC\",\n    \"legalStructure\": \"LimitedLiabilityCompany\",\n    \"incorporationState\": \"GA\",\n    \"taxIdCountry\": \"US\",\n    \"website\": \"https://example.com\",\n    \"merchantCatCode\": \"5814\",\n    \"phone\": [\n      \"3055551212\"\n    ],\n    \"emails\": [\n      \"ops@example.com\"\n    ],\n    \"legalAddress\": {\n      \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"type\": \"legal\",\n      \"location\": \"office\",\n      \"addressLine1\": \"200 Sesame Blvd\",\n      \"addressLine2\": \"Suite 150\",\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"paymentMethods\": [\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Operating account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"****6789\",\n        \"routingNumber\": \"****0021\",\n        \"usage\": [\n          \"deposits\",\n          \"billing\"\n        ],\n        \"isDefault\": true\n      },\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Payout account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"****4321\",\n        \"routingNumber\": \"****0021\",\n        \"usage\": [\n          \"payOutFunding\"\n        ],\n        \"isDefault\": false\n      }\n    ],\n    \"certificationDetails\": [],\n    \"isTaxExempt\": false,\n    \"taxExemptClassification\": null,\n    \"license\": \"LIC-48213\",\n    \"licenseState\": \"GA\",\n    \"createdAt\": \"2026-08-10T19:15:47.694655\",\n    \"lastUpdated\": \"2026-08-10T19:15:47.694655\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5668,7 +5743,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Business retrieved successfully\",\n  \"traceId\": \"0HNNKQIN7BJO3:00000009\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessUuid\": \"019fed1a-3d6e-75d3-a81e-cba3874b0a55\",\n    \"taxReference\": \"477498993\",\n    \"businessStatus\": \"Draft\",\n    \"parentReference\": \"8cfec329267\",\n    \"externalId\": \"rg-001\",\n    \"legalName\": \"Rose Gardens LLC\",\n    \"legalStructure\": \"LimitedLiabilityCompany\",\n    \"incorporationState\": \"GA\",\n    \"taxIdCountry\": \"US\",\n    \"website\": \"https://example.com\",\n    \"merchantCatCode\": \"5814\",\n    \"phone\": [\n      \"3055551212\"\n    ],\n    \"emails\": [\n      \"ops@example.com\"\n    ],\n    \"addressDetails\": [],\n    \"paymentMethods\": [\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Operating account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"123456789\",\n        \"routingNumber\": \"021000021\",\n        \"usage\": [\n          \"deposits\",\n          \"billing\"\n        ],\n        \"isDefault\": true\n      },\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Payout account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"987654321\",\n        \"routingNumber\": \"021000021\",\n        \"usage\": [\n          \"payOutFunding\"\n        ],\n        \"isDefault\": false\n      }\n    ],\n    \"certificationDetails\": [],\n    \"isTaxExempt\": false,\n    \"taxExemptClassification\": null,\n    \"license\": \"LIC-48213\",\n    \"licenseState\": \"GA\",\n    \"createdAt\": \"2026-08-10T19:15:47.694655\",\n    \"lastUpdated\": \"2026-08-10T19:15:47.694655\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"message\": \"Business retrieved successfully\",\n  \"traceId\": \"0HNNKQIN7BJO3:00000009\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessUuid\": \"019fed1a-3d6e-75d3-a81e-cba3874b0a55\",\n    \"taxReference\": \"477498993\",\n    \"businessStatus\": \"Draft\",\n    \"parentReference\": \"8cfec329267\",\n    \"externalId\": \"rg-001\",\n    \"legalName\": \"Rose Gardens LLC\",\n    \"legalStructure\": \"LimitedLiabilityCompany\",\n    \"incorporationState\": \"GA\",\n    \"taxIdCountry\": \"US\",\n    \"website\": \"https://example.com\",\n    \"merchantCatCode\": \"5814\",\n    \"phone\": [\n      \"3055551212\"\n    ],\n    \"emails\": [\n      \"ops@example.com\"\n    ],\n    \"legalAddress\": {\n      \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"type\": \"legal\",\n      \"location\": \"office\",\n      \"addressLine1\": \"200 Sesame Blvd\",\n      \"addressLine2\": \"Suite 150\",\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"paymentMethods\": [\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Operating account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"123456789\",\n        \"routingNumber\": \"021000021\",\n        \"usage\": [\n          \"deposits\",\n          \"billing\"\n        ],\n        \"isDefault\": true\n      },\n      {\n        \"type\": \"bank_account\",\n        \"name\": \"Payout account\",\n        \"financialInstitution\": \"Bank of Example\",\n        \"ownerType\": \"business\",\n        \"accountType\": \"checking\",\n        \"accountNumber\": \"987654321\",\n        \"routingNumber\": \"021000021\",\n        \"usage\": [\n          \"payOutFunding\"\n        ],\n        \"isDefault\": false\n      }\n    ],\n    \"certificationDetails\": [],\n    \"isTaxExempt\": false,\n    \"taxExemptClassification\": null,\n    \"license\": \"LIC-48213\",\n    \"licenseState\": \"GA\",\n    \"createdAt\": \"2026-08-10T19:15:47.694655\",\n    \"lastUpdated\": \"2026-08-10T19:15:47.694655\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5699,145 +5774,12 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Addresses retrieved successfully\",\n  \"traceId\": \"0HNOF89NNTM7O:00000026\",\n  \"data\": [\n    {\n      \"_links\": {\n        \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-849f-729f-be21-d6395f155ccd\",\n        \"business\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n      },\n      \"businessAddressReference\": \"019fed1a-849f-729f-be21-d6395f155ccd\",\n      \"type\": \"legal\",\n      \"location\": \"office\",\n      \"addressLine1\": \"200 Sesame Blvd\",\n      \"addressLine2\": \"Suite 150\",\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    {\n      \"_links\": {\n        \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n        \"business\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n      },\n      \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"type\": \"shipping\",\n      \"location\": \"warehouse\",\n      \"addressLine1\": \"201 Warehouse Ln\",\n      \"addressLine2\": null,\n      \"cityLocality\": \"Austin\",\n      \"stateProvince\": \"TX\",\n      \"postalCode\": \"73302\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    }\n  ]\n}",
+        "body": "{\n  \"success\": true,\n  \"message\": \"Addresses retrieved successfully\",\n  \"traceId\": \"0HNOF89NNTM7O:00000026\",\n  \"data\": {\n    \"legalAddress\": {\n      \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"type\": \"legal\",\n      \"location\": \"office\",\n      \"addressLine1\": \"200 Sesame Blvd\",\n      \"addressLine2\": \"Suite 150\",\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"locations\": [\n      {\n        \"paypointReference\": \"019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3\",\n        \"dbaName\": \"Rose Gardens Downtown\",\n        \"addresses\": [\n          {\n            \"paypointAddressReference\": \"01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b\",\n            \"businessAddressReference\": null,\n            \"type\": \"physical\",\n            \"location\": \"retail\",\n            \"addressLine1\": \"88 Greenwich St\",\n            \"addressLine2\": null,\n            \"cityLocality\": \"New York\",\n            \"stateProvince\": \"NY\",\n            \"postalCode\": \"10006\",\n            \"country\": \"US\",\n            \"floor\": null,\n            \"suiteApartNumber\": null\n          }\n        ]\n      }\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "ee8ec15c-4428-4334-9520-c7736b1c3880",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "409f1713-2fc2-48e7-841b-e63fe79508b2",
-      "name": "Add a business address - CreateBusinessAddress",
-      "request": {
-        "urlPathTemplate": "/v2/businesses/{businessReference}/addresses",
-        "method": "POST",
-        "pathParameters": {
-          "businessReference": {
-            "equalTo": "019fed1a-3d6e-75d3-a81e-cba3874b0a55"
-          }
-        }
-      },
-      "response": {
-        "status": 201,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Address added successfully\",\n  \"traceId\": \"0HNOF89NNTM7O:00000092\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9\",\n      \"business\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessAddressReference\": \"019fed1a-67d6-768a-b4cc-29d4299e21d9\",\n    \"type\": \"mailing\",\n    \"location\": \"warehouse\",\n    \"addressLine1\": \"202 Warehouse Ln\",\n    \"addressLine2\": null,\n    \"cityLocality\": \"Austin\",\n    \"stateProvince\": \"TX\",\n    \"postalCode\": \"73302\",\n    \"country\": \"US\",\n    \"floor\": null,\n    \"suiteApartNumber\": null\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "409f1713-2fc2-48e7-841b-e63fe79508b2",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "5add8498-2a49-482f-ab71-29a1980bd3a7",
-      "name": "Get a business address - GetBusinessAddress",
-      "request": {
-        "urlPathTemplate": "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
-        "method": "GET",
-        "pathParameters": {
-          "businessReference": {
-            "equalTo": "019fed1a-3d6e-75d3-a81e-cba3874b0a55"
-          },
-          "businessAddressReference": {
-            "equalTo": "019fed1a-84a6-7043-a6c0-e8aa2d4bec36"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Address retrieved successfully\",\n  \"traceId\": \"0HNOF89NNTM7O:00000058\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"business\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n    \"type\": \"shipping\",\n    \"location\": \"warehouse\",\n    \"addressLine1\": \"201 Warehouse Ln\",\n    \"addressLine2\": null,\n    \"cityLocality\": \"Austin\",\n    \"stateProvince\": \"TX\",\n    \"postalCode\": \"73302\",\n    \"country\": \"US\",\n    \"floor\": null,\n    \"suiteApartNumber\": null\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "5add8498-2a49-482f-ab71-29a1980bd3a7",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "191987c3-e1bd-4e34-99b8-b89668658263",
-      "name": "Remove a business address - DeleteBusinessAddress",
-      "request": {
-        "urlPathTemplate": "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
-        "method": "DELETE",
-        "pathParameters": {
-          "businessReference": {
-            "equalTo": "019fed1a-3d6e-75d3-a81e-cba3874b0a55"
-          },
-          "businessAddressReference": {
-            "equalTo": "019fed1a-67d6-768a-b4cc-29d4299e21d9"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Address removed successfully\",\n  \"traceId\": \"0HNOF89NNTM7N:000000DF\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessUuid\": \"019fed1a-3d6e-75d3-a81e-cba3874b0a55\",\n    \"businessAddressReference\": \"019fed1a-67d6-768a-b4cc-29d4299e21d9\",\n    \"deletedAt\": \"2026-09-10T16:15:44.3546441Z\"\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "191987c3-e1bd-4e34-99b8-b89668658263",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "b77435b3-72df-4dc2-94c9-29b6389ca3d7",
-      "name": "Update a business address - UpdateBusinessAddress",
-      "request": {
-        "urlPathTemplate": "/v2/businesses/{businessReference}/addresses/{businessAddressReference}",
-        "method": "PATCH",
-        "pathParameters": {
-          "businessReference": {
-            "equalTo": "019fed1a-3d6e-75d3-a81e-cba3874b0a55"
-          },
-          "businessAddressReference": {
-            "equalTo": "019fed1a-67d6-768a-b4cc-29d4299e21d9"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"success\": true,\n  \"message\": \"Address updated successfully\",\n  \"traceId\": \"0HNOF89NNTM7O:000000C9\",\n  \"data\": {\n    \"_links\": {\n      \"self\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55/addresses/019fed1a-67d6-768a-b4cc-29d4299e21d9\",\n      \"business\": \"/v2/businesses/019fed1a-3d6e-75d3-a81e-cba3874b0a55\"\n    },\n    \"businessAddressReference\": \"019fed1a-67d6-768a-b4cc-29d4299e21d9\",\n    \"type\": \"billing\",\n    \"location\": \"warehouse\",\n    \"addressLine1\": \"202 Warehouse Ln\",\n    \"addressLine2\": null,\n    \"cityLocality\": \"Austin\",\n    \"stateProvince\": \"TX\",\n    \"postalCode\": \"73302\",\n    \"country\": \"US\",\n    \"floor\": null,\n    \"suiteApartNumber\": null\n  }\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "b77435b3-72df-4dc2-94c9-29b6389ca3d7",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -6347,6 +6289,99 @@
         }
       },
       "uuid": "f048de59-a925-4449-a295-50b1e7f30c4d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "7eb16b8b-4ec5-4a4e-bf19-7e14dbaddfc9",
+      "name": "Get a paypoint's addresses - GetPaypointAddresses",
+      "request": {
+        "urlPathTemplate": "/v2/paypoints/{paypointReference}/addresses",
+        "method": "GET",
+        "pathParameters": {
+          "paypointReference": {
+            "equalTo": "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"message\": \"Addresses retrieved successfully\",\n  \"traceId\": \"0HNP8M3LB1GJU:0000009A\",\n  \"data\": {\n    \"addresses\": [\n      {\n        \"paypointAddressReference\": \"01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b\",\n        \"businessAddressReference\": null,\n        \"type\": \"physical\",\n        \"location\": \"retail\",\n        \"addressLine1\": \"88 Greenwich St\",\n        \"addressLine2\": null,\n        \"cityLocality\": \"New York\",\n        \"stateProvince\": \"NY\",\n        \"postalCode\": \"10006\",\n        \"country\": \"US\",\n        \"floor\": null,\n        \"suiteApartNumber\": null\n      }\n    ],\n    \"locationAddress\": {\n      \"businessAddressReference\": null,\n      \"type\": \"physical\",\n      \"location\": \"retail\",\n      \"addressLine1\": \"88 Greenwich St\",\n      \"addressLine2\": null,\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10006\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"locationSource\": \"paypoint\",\n    \"_links\": {\n      \"self\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses\",\n      \"paypoint\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7eb16b8b-4ec5-4a4e-bf19-7e14dbaddfc9",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "311c537e-1af2-4a84-acd3-61210a367a9d",
+      "name": "Replace a paypoint's addresses - ReplacePaypointAddresses",
+      "request": {
+        "urlPathTemplate": "/v2/paypoints/{paypointReference}/addresses",
+        "method": "PUT",
+        "pathParameters": {
+          "paypointReference": {
+            "equalTo": "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"message\": \"Addresses replaced successfully\",\n  \"traceId\": \"0HNP8M3LB1GJU:0000009B\",\n  \"data\": {\n    \"addresses\": [\n      {\n        \"paypointAddressReference\": \"01a0b2c4-5d6e-7f80-9a1b-2c3d4e5f6a7b\",\n        \"businessAddressReference\": null,\n        \"type\": \"physical\",\n        \"location\": \"retail\",\n        \"addressLine1\": \"88 Greenwich St\",\n        \"addressLine2\": null,\n        \"cityLocality\": \"New York\",\n        \"stateProvince\": \"NY\",\n        \"postalCode\": \"10006\",\n        \"country\": \"US\",\n        \"floor\": null,\n        \"suiteApartNumber\": null\n      },\n      {\n        \"paypointAddressReference\": \"01a0b2c4-5d70-7a12-8b3c-4d5e6f708192\",\n        \"businessAddressReference\": null,\n        \"type\": \"mailing\",\n        \"location\": null,\n        \"addressLine1\": \"PO Box 1234\",\n        \"addressLine2\": null,\n        \"cityLocality\": \"New York\",\n        \"stateProvince\": \"NY\",\n        \"postalCode\": \"10008\",\n        \"country\": \"US\",\n        \"floor\": null,\n        \"suiteApartNumber\": null\n      }\n    ],\n    \"locationAddress\": {\n      \"businessAddressReference\": null,\n      \"type\": \"physical\",\n      \"location\": \"retail\",\n      \"addressLine1\": \"88 Greenwich St\",\n      \"addressLine2\": null,\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10006\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"locationSource\": \"paypoint\",\n    \"_links\": {\n      \"self\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses\",\n      \"paypoint\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "311c537e-1af2-4a84-acd3-61210a367a9d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b2535600-dc9b-405b-a03f-d08a404829c7",
+      "name": "Remove a paypoint's addresses - DeletePaypointAddresses",
+      "request": {
+        "urlPathTemplate": "/v2/paypoints/{paypointReference}/addresses",
+        "method": "DELETE",
+        "pathParameters": {
+          "paypointReference": {
+            "equalTo": "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"message\": \"Location addresses removed\",\n  \"traceId\": \"0HNP8M3LB1GJU:0000009C\",\n  \"data\": {\n    \"addresses\": [],\n    \"locationAddress\": {\n      \"businessAddressReference\": \"019fed1a-84a6-7043-a6c0-e8aa2d4bec36\",\n      \"type\": \"legal\",\n      \"location\": \"office\",\n      \"addressLine1\": \"200 Sesame Blvd\",\n      \"addressLine2\": \"Suite 150\",\n      \"cityLocality\": \"New York\",\n      \"stateProvince\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"US\",\n      \"floor\": null,\n      \"suiteApartNumber\": null\n    },\n    \"locationSource\": \"business\",\n    \"_links\": {\n      \"self\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses\",\n      \"paypoint\": \"/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b2535600-dc9b-405b-a03f-d08a404829c7",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -10130,7 +10165,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"isSuccess\": true,\n  \"responseCode\": 1,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"enrichmentId\": \"enrich-3890-a1b2c3d4\",\n    \"status\": \"insufficient\",\n    \"stagesTriggered\": [\n      \"invoice_scan\"\n    ],\n    \"vendorPayoutReady\": false,\n    \"enrichmentData\": {\n      \"invoiceScan\": {\n        \"vendorName\": \"Greenfield Landscaping\",\n        \"street\": \"456 Commerce Blvd\",\n        \"city\": \"Indianapolis\",\n        \"state\": \"IN\",\n        \"zipCode\": \"46201\",\n        \"country\": \"US\",\n        \"phone\": \"5555550100\",\n        \"email\": null,\n        \"paymentLink\": null,\n        \"cardAccepted\": \"unable to determine\",\n        \"achAccepted\": \"unable to determine\",\n        \"checkAccepted\": \"yes\",\n        \"invoiceNumber\": \"INV-2345\",\n        \"amountDue\": 390.5,\n        \"dueDate\": \"2026-01-31\"\n      },\n      \"webSearch\": null\n    }\n  }\n}",
+        "body": "{\n  \"isSuccess\": true,\n  \"responseCode\": 1,\n  \"responseText\": \"Success\",\n  \"responseData\": {\n    \"enrichmentId\": \"enrich-3890-a1b2c3d4\",\n    \"status\": \"insufficient\",\n    \"stagesTriggered\": [\n      \"invoice_scan\"\n    ],\n    \"vendorPayoutReady\": false,\n    \"enrichmentData\": {\n      \"invoiceScan\": {\n        \"vendorName\": \"Greenfield Landscaping\",\n        \"street\": \"456 Commerce Blvd\",\n        \"city\": \"Indianapolis\",\n        \"state\": \"IN\",\n        \"zipCode\": \"46201\",\n        \"country\": \"US\",\n        \"phone\": \"5555550100\",\n        \"email\": null,\n        \"paymentLink\": null,\n        \"cardAccepted\": \"unable to determine\",\n        \"achAccepted\": \"unable to determine\",\n        \"checkAccepted\": \"yes\",\n        \"invoiceNumber\": \"INV-2345\",\n        \"amountDue\": 390.5,\n        \"dueDate\": \"2026-01-31\"\n      },\n      \"webSearch\": null\n    },\n    \"fieldsUpdated\": null,\n    \"fieldsSkipped\": null\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10272,8 +10307,8 @@
       }
     },
     {
-      "id": "788c8e6c-32b5-41d4-8d2b-7ef027ff2ee8",
-      "name": "Update card status - CancelGhostCard",
+      "id": "01bc433a-63a2-4019-8a4b-6e77023ee06e",
+      "name": "Update card status - PauseGhostCard",
       "request": {
         "urlPathTemplate": "/MoneyOutCard/card/{entry}",
         "method": "PATCH",
@@ -10285,12 +10320,12 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"isSuccess\": true,\n  \"responseText\": \"Success\"\n}",
+        "body": "{\n  \"responseText\": \"Success\",\n  \"isSuccess\": true,\n  \"responseData\": {\n    \"authCode\": null,\n    \"referenceId\": \"gc_abc123def456\",\n    \"resultCode\": 1,\n    \"resultText\": \"Card updated successfully\",\n    \"avsResponseText\": null,\n    \"cvvResponseText\": null,\n    \"customerId\": null,\n    \"vendorId\": null,\n    \"methodReferenceId\": null\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
-      "uuid": "788c8e6c-32b5-41d4-8d2b-7ef027ff2ee8",
+      "uuid": "01bc433a-63a2-4019-8a4b-6e77023ee06e",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -11459,7 +11494,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"isSuccess\": true,\n  \"responseText\": \"responseText\"\n}",
+        "body": "{\n  \"key\": \"value\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -11588,6 +11623,6 @@
     }
   ],
   "meta": {
-    "total": 342
+    "total": 343
   }
 }

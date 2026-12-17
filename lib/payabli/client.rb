@@ -32,7 +32,7 @@ module Payabli
       @raw_client = Payabli::Internal::Http::RawClient.new(
         base_url: base_url || Payabli::Environment::SANDBOX,
         headers: {
-          "User-Agent" => "payabli/3.0.23",
+          "User-Agent" => "payabli/3.0.24",
           "X-Fern-Language" => "Ruby"
         },
         auth_provider: Payabli::Internal::RoutingAuthProvider.new(
@@ -66,6 +66,11 @@ module Payabli
     # @return [Payabli::Token::Client]
     def token
       @token ||= Payabli::Token::Client.new(client: @raw_client)
+    end
+
+    # @return [Payabli::Session::Client]
+    def session
+      @session ||= Payabli::Session::Client.new(client: @raw_client)
     end
 
     # @return [Payabli::Subscription::Client]

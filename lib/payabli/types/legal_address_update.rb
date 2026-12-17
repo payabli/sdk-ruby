@@ -2,12 +2,11 @@
 
 module Payabli
   module Types
-    # An address sent when creating a business. `country` is required.
-    class BusinessAddressCreate < Internal::Types::Model
-      field :country, -> { String }, optional: false, nullable: false
-
-      field :type, -> { Payabli::Types::AddressType }, optional: true, nullable: false
-
+    # Changes to the business's legal address. Send only the parts you want
+    # to change. Payabli merges them over the stored legal address. A part
+    # you send can't be blank. A new legal address also becomes the address
+    # of each location that doesn't have its own `physical` address.
+    class LegalAddressUpdate < Internal::Types::Model
       field :location, -> { Payabli::Types::BusinessAddressLocation }, optional: true, nullable: false
 
       field :address_line_1, -> { String }, optional: true, nullable: false, api_name: "addressLine1"
@@ -19,6 +18,8 @@ module Payabli
       field :state_province, -> { String }, optional: true, nullable: false, api_name: "stateProvince"
 
       field :postal_code, -> { String }, optional: true, nullable: false, api_name: "postalCode"
+
+      field :country, -> { String }, optional: true, nullable: false
 
       field :floor, -> { String }, optional: true, nullable: false
 

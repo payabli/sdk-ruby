@@ -2,9 +2,13 @@
 
 module Payabli
   module Types
-    # An address associated with a business.
-    class BusinessAddress < Internal::Types::Model
-      field :type, -> { Payabli::Types::AddressType }, optional: true, nullable: false
+    # One of a location's own addresses.
+    class PaypointAddressResponse < Internal::Types::Model
+      field :paypoint_address_reference, -> { String }, optional: true, nullable: false, api_name: "paypointAddressReference"
+
+      field :business_address_reference, -> { String }, optional: true, nullable: false, api_name: "businessAddressReference"
+
+      field :type, -> { Payabli::Types::PaypointAddressType }, optional: true, nullable: false
 
       field :location, -> { Payabli::Types::BusinessAddressLocation }, optional: true, nullable: false
 

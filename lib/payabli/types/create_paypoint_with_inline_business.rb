@@ -25,6 +25,8 @@ module Payabli
 
       field :custom_data, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false, api_name: "customData"
 
+      field :addresses, -> { Internal::Types::Array[Payabli::Types::PaypointAddressRequest] }, optional: true, nullable: false
+
       field :business, -> { Payabli::Types::CreateBusinessRequest }, optional: false, nullable: false
     end
   end

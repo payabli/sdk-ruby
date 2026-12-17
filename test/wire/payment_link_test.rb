@@ -533,13 +533,103 @@ class PaymentLinkWireTest < WireMockTestCase
     )
   end
 
+  def test_payment_link_add_pay_link_from_bills_with_wiremock
+    test_id = "payment_link.add_pay_link_from_bills.0"
+
+    @client.payment_link.add_pay_link_from_bills(
+      entry_point: "8cfec329267",
+      bill_ids: [54323, 54324],
+      mail_2: "jo@example.com",
+      contact_us: {
+        email_label: "Email",
+        enabled: true,
+        header: "Contact Us",
+        order: 0,
+        payment_icons: true,
+        phone_label: "Phone"
+      },
+      logo: {
+        enabled: true,
+        order: 0
+      },
+      message_before_paying: {
+        enabled: true,
+        label: "Please review your payment details",
+        order: 0
+      },
+      notes: {
+        enabled: true,
+        header: "Additional Notes",
+        order: 0,
+        placeholder: "Enter any additional notes here",
+        value: ""
+      },
+      page: {
+        description: "Get paid securely",
+        enabled: true,
+        header: "Payment Page",
+        order: 0
+      },
+      payment_button: {
+        enabled: true,
+        label: "Pay Now",
+        order: 0
+      },
+      payment_methods: {
+        all_methods_checked: true,
+        allow_multiple_methods: true,
+        default_method: "vcard",
+        enabled: true,
+        header: "Payment Methods",
+        methods: {
+          ach: true,
+          check: true,
+          vcard: true
+        },
+        order: 0,
+        show_preview_virtual_card: true
+      },
+      review: {
+        enabled: true,
+        header: "Review Payment",
+        order: 0
+      },
+      settings: {
+        color: "#000000",
+        language: "en"
+      },
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "payment_link.add_pay_link_from_bills.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "POST",
+      url_path: "/PaymentLink/bill/multiple",
+      query_params: { "entryPoint" => "8cfec329267" },
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "POST",
+      url_path: "/PaymentLink/bill/multiple",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
+
   def test_payment_link_patch_out_payment_link_with_wiremock
     test_id = "payment_link.patch_out_payment_link.0"
 
     @client.payment_link.patch_out_payment_link(
       paylink_id: "2325-XXXXXXX-90b1-4598-b6c7-44cdcbf495d7-1234",
-      expiration_date: "2026-06-01T00:00:00Z",
-      status: "Active",
+      expiration_date: "2027-06-01",
       request_options: {
         additional_headers: {
           "X-Test-Id" => "payment_link.patch_out_payment_link.0"

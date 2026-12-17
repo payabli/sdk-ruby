@@ -10,6 +10,8 @@ module Payabli
 
         field :same_day_ach, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "sameDayACH"
 
+        field :update_vendor_payment_method, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "updateVendorPaymentMethod"
+
         field :idempotency_key, -> { String }, optional: true, nullable: false, api_name: "idempotencyKey"
 
         field :body, -> { Payabli::Types::AuthorizePayoutBody }, optional: false, nullable: false

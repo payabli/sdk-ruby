@@ -95,7 +95,8 @@ module Payabli
         end
       end
 
-      # Retrieves a file attached to an invoice.
+      # Retrieves a file attached to an invoice. A public API token or a temporary token gets HTTP `403 Forbidden` with
+      # no file. See [API tokens](/developers/api-tokens#personal-data-and-public-or-temporary-tokens).
       #
       # @param request_options [Hash]
       # @param params [Hash]
@@ -186,7 +187,8 @@ module Payabli
         end
       end
 
-      # Retrieves a single invoice by ID.
+      # Retrieves a single invoice by ID. With a public API token or a temporary token, personal fields return `null`.
+      # See [API tokens](/developers/api-tokens#personal-data-and-public-or-temporary-tokens).
       #
       # @param request_options [Hash]
       # @param params [Hash]

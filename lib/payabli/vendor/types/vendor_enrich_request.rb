@@ -12,6 +12,8 @@ module Payabli
 
         field :apply_enrichment_data, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "applyEnrichmentData"
 
+        field :overwrite_existing_data, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "overwriteExistingData"
+
         field :schedule_call_if_needed, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "scheduleCallIfNeeded"
 
         field :invoice_file, -> { Payabli::Types::FileContent }, optional: true, nullable: false, api_name: "invoiceFile"

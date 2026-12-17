@@ -9,6 +9,7 @@ module Payabli
     # - `{ method: "ach", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - ACH payment
     # method with bank details
     # - `{ method: "ach", storedMethodId: "..." }` - ACH payment method using stored method ID
+    # - `{ method: "ach" }` - ACH payment method using the vendor's existing ACH details
     # - `{ method: "wire", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - Wire
     # transfer payment method (US only, irrevocable)
     # - `{ method: "rtp", achHolder: "...", achRouting: "...", achAccount: "...", achAccountType: "..." }` - Real-Time

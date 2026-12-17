@@ -10,6 +10,8 @@ module Payabli
 
         field :mail_2, -> { String }, optional: true, nullable: false, api_name: "mail2"
 
+        field :expiration_date, -> { String }, optional: true, nullable: false, api_name: "expirationDate"
+
         field :idempotency_key, -> { String }, optional: true, nullable: false, api_name: "idempotencyKey"
 
         field :body, -> { Payabli::Types::PaymentPageRequestBodyOut }, optional: false, nullable: false

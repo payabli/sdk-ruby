@@ -14,6 +14,8 @@ module Payabli
 
         field :amount_fixed, -> { String }, optional: true, nullable: false, api_name: "amountFixed"
 
+        field :expiration_date, -> { String }, optional: true, nullable: false, api_name: "expirationDate"
+
         field :body, -> { Payabli::Types::PaymentPageRequestBodyOut }, optional: false, nullable: false
       end
     end

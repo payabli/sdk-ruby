@@ -40,6 +40,7 @@ module Payabli
       # @option params [Boolean, nil] :allow_duplicated_bills
       # @option params [Boolean, nil] :do_not_create_bills
       # @option params [Boolean, nil] :same_day_ach
+      # @option params [Boolean, nil] :update_vendor_payment_method
       # @option params [String, nil] :idempotency_key
       #
       # @example
@@ -65,11 +66,12 @@ module Payabli
       # @return [Payabli::Types::AuthCapturePayoutResponse]
       def authorize_out(request_options: {}, **params)
         params = Payabli::Internal::Types::Utils.normalize_keys(params)
-        query_param_names = %i[allow_duplicated_bills do_not_create_bills same_day_ach]
+        query_param_names = %i[allow_duplicated_bills do_not_create_bills same_day_ach update_vendor_payment_method]
         query_params = {}
         query_params["allowDuplicatedBills"] = params[:allow_duplicated_bills] if params.key?(:allow_duplicated_bills)
         query_params["doNotCreateBills"] = params[:do_not_create_bills] if params.key?(:do_not_create_bills)
         query_params["sameDayACH"] = params[:same_day_ach] if params.key?(:same_day_ach)
+        query_params["updateVendorPaymentMethod"] = params[:update_vendor_payment_method] if params.key?(:update_vendor_payment_method)
         params = params.except(*query_param_names)
 
         headers = {}
@@ -627,8 +629,9 @@ module Payabli
       # | Value | Status | Description |
       # |-------|--------|-------------|
       # | `0` | Cancelled/Voided | Cancels the check transaction. Reverts associated bills to their previous state
-      # (Approved or Active), creates "Cancelled" events, and sends a `payout_transaction_voidedcancelled` notification
-      # if the notification is enabled. |
+      # (Approved or Active), creates a "Cancelled" event, or a "Cancelled - stop payment" event when Payabli places a
+      # stop payment on the check, and sends a `payout_transaction_voidedcancelled` notification if the notification is
+      # enabled. |
       # | `5` | Paid | Marks the check transaction as paid. Updates associated bills to "Paid" status, creates "Paid"
       # events, and sends a `payout_transaction_paid` notification if the notification is enabled. |
       #
@@ -729,9 +732,11 @@ module Payabli
       # Reissues a payout transaction with a new payment method. This creates a new transaction linked to the original
       # and marks the original transaction as reissued.
       #
-      # The original transaction must be in **Processing** or **Processed** status. An ACH payout with a **Returned**
-      # status can also be reissued. The payment method in the request body is used directly. The endpoint doesn't fall
-      # back to vendor-managed payment methods.
+      # Whether the original transaction can be reissued depends on its payment method: an ACH payout only after it's
+      # **Returned**, a check only when **Processed**, and a virtual card only when **Processing** or **Processed** and
+      # the vendor hasn't used the card. Wire and RTP payouts can't be reissued. Check that the payout's
+      # `allowedActions` includes `reissue` before calling this endpoint. The payment method in the request body is used
+      # directly. The endpoint doesn't fall back to vendor-managed payment methods.
       #
       # The new transaction goes through the standard authorize-and-capture flow automatically. Both the original and
       # new transactions are linked through their event histories for audit purposes.

@@ -23,6 +23,8 @@ module Payabli
       field :external_id, -> { String }, optional: true, nullable: false, api_name: "externalId"
 
       field :custom_data, -> { Internal::Types::Hash[String, Object] }, optional: true, nullable: false, api_name: "customData"
+
+      field :addresses, -> { Internal::Types::Array[Payabli::Types::PaypointAddressRequest] }, optional: true, nullable: false
     end
   end
 end

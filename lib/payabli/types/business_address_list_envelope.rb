@@ -10,7 +10,7 @@ module Payabli
 
       field :trace_id, -> { String }, optional: false, nullable: true, api_name: "traceId"
 
-      field :data, -> { Internal::Types::Array[Payabli::Types::BusinessAddressResponse] }, optional: false, nullable: true
+      field :data, -> { Payabli::Types::BusinessAddressesResponse }, optional: false, nullable: true
     end
   end
 end

@@ -146,4 +146,113 @@ class PaypointsWireTest < WireMockTestCase
       ]
     )
   end
+
+  def test_paypoints_get_paypoint_addresses_with_wiremock
+    test_id = "paypoints.get_paypoint_addresses.0"
+
+    @client.paypoints.get_paypoint_addresses(
+      paypoint_reference: "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "paypoints.get_paypoint_addresses.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      query_params: nil,
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "GET",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
+
+  def test_paypoints_replace_paypoint_addresses_with_wiremock
+    test_id = "paypoints.replace_paypoint_addresses.0"
+
+    @client.paypoints.replace_paypoint_addresses(
+      paypoint_reference: "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+      addresses: [{
+        type: "physical",
+        location: "retail",
+        address_line_1: "88 Greenwich St",
+        city_locality: "New York",
+        state_province: "NY",
+        postal_code: "10006",
+        country: "US"
+      }, {
+        type: "mailing",
+        address_line_1: "PO Box 1234",
+        city_locality: "New York",
+        state_province: "NY",
+        postal_code: "10008",
+        country: "US"
+      }],
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "paypoints.replace_paypoint_addresses.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "PUT",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      query_params: nil,
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "PUT",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
+
+  def test_paypoints_delete_paypoint_addresses_with_wiremock
+    test_id = "paypoints.delete_paypoint_addresses.0"
+
+    @client.paypoints.delete_paypoint_addresses(
+      paypoint_reference: "019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3",
+      request_options: {
+        additional_headers: {
+          "X-Test-Id" => "paypoints.delete_paypoint_addresses.0"
+        }
+      }
+    )
+
+    verify_request_count(
+      test_id: test_id,
+      method: "DELETE",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      query_params: nil,
+      expected: 1
+    )
+
+    verify_auth_headers(
+      test_id: test_id,
+      method: "DELETE",
+      url_path: "/v2/paypoints/019ff3a8-2c41-7b0e-9d52-6e1f0c84a7b3/addresses",
+      matchers: [
+        { name: "Authorization", kind: "present" },
+        { name: "requestToken", kind: "absent" }
+      ]
+    )
+  end
 end

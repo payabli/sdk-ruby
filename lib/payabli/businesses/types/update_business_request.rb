@@ -38,7 +38,7 @@ module Payabli
 
         field :operating_seasons, -> { Internal::Types::Array[Payabli::Businesses::Types::UpdateBusinessRequestOperatingSeasonsItem] }, optional: true, nullable: false, api_name: "operatingSeasons"
 
-        field :address_details, -> { Internal::Types::Array[Payabli::Types::BusinessAddress] }, optional: true, nullable: false, api_name: "addressDetails"
+        field :legal_address, -> { Payabli::Types::LegalAddressUpdate }, optional: true, nullable: false, api_name: "legalAddress"
 
         field :payment_methods, -> { Internal::Types::Array[Payabli::Types::BusinessPaymentMethod] }, optional: true, nullable: false, api_name: "paymentMethods"
 

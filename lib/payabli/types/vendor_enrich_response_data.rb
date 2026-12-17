@@ -13,6 +13,10 @@ module Payabli
       field :vendor_payout_ready, -> { Internal::Types::Boolean }, optional: true, nullable: false, api_name: "vendorPayoutReady"
 
       field :enrichment_data, -> { Payabli::Types::VendorEnrichmentData }, optional: true, nullable: false, api_name: "enrichmentData"
+
+      field :fields_updated, -> { Internal::Types::Array[String] }, optional: true, nullable: false, api_name: "fieldsUpdated"
+
+      field :fields_skipped, -> { Internal::Types::Array[String] }, optional: true, nullable: false, api_name: "fieldsSkipped"
     end
   end
 end

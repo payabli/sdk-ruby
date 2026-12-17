@@ -97,7 +97,7 @@ class GhostCardWireTest < WireMockTestCase
     @client.ghost_card.update_card(
       entry: "8cfec329267",
       card_token: "gc_abc123def456",
-      status: "Cancelled",
+      status: "Inactive",
       request_options: {
         additional_headers: {
           "X-Test-Id" => "ghost_card.update_card.0"
