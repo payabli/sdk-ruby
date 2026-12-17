@@ -12,8 +12,6 @@ module Payabli
       field :processing_region, -> { Payabli::Types::OdpSetupProcessingRegion }, optional: true, nullable: false
 
       field :processor, -> { String }, optional: true, nullable: false
-
-      field :issuer_network_settings_id, -> { String }, optional: true, nullable: false, api_name: "issuerNetworkSettingsId"
     end
   end
 end
